@@ -1,0 +1,172 @@
+.error-boundary {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #f7f8f5 0%, #e8f1e7 100%);
+}
+
+.error-boundary-content {
+  max-width: 600px;
+  width: 100%;
+  padding: 40px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(23, 74, 51, 0.1);
+  text-align: center;
+}
+
+.error-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fff0ef 0%, #ffe8e6 100%);
+  color: #d65e68;
+}
+
+.error-boundary-content h1 {
+  margin: 0 0 15px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #2a3b30;
+  letter-spacing: -0.5px;
+}
+
+.error-message {
+  margin: 0 0 30px;
+  color: #6d8373;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.error-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.error-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.error-button.primary {
+  background: #174a33;
+  color: white;
+}
+
+.error-button.primary:hover {
+  background: #2a6948;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(23, 74, 51, 0.2);
+}
+
+.error-button.secondary {
+  background: #f0f4ef;
+  color: #3a5d44;
+}
+
+.error-button.secondary:hover {
+  background: #e3ede3;
+  transform: translateY(-2px);
+}
+
+.error-details {
+  margin-top: 30px;
+  padding: 20px;
+  background: #f8f9f7;
+  border: 1px solid #e8ede7;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.error-details summary {
+  color: #5a704f;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+
+.error-details summary:hover {
+  color: #3a5d44;
+}
+
+.error-stack {
+  margin: 15px 0 0;
+  padding: 15px;
+  background: #2a3b30;
+  border-radius: 8px;
+  color: #b8d6bd;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  line-height: 1.6;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.error-help {
+  margin: 20px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid #e8ede7;
+  color: #89968d;
+  font-size: 13px;
+}
+
+.error-help a {
+  color: #2a6948;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.error-help a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .error-boundary-content {
+    padding: 30px 20px;
+  }
+
+  .error-icon {
+    width: 90px;
+    height: 90px;
+    margin-bottom: 20px;
+  }
+
+  .error-icon svg {
+    width: 48px;
+    height: 48px;
+  }
+
+  .error-boundary-content h1 {
+    font-size: 24px;
+  }
+
+  .error-actions {
+    flex-direction: column;
+  }
+
+  .error-button {
+    width: 100%;
+    justify-content: center;
+  }
+}
