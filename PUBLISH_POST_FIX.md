@@ -17,8 +17,10 @@ Your user profile is not assigned to a village. The app requires users to be par
 ```sql
 -- Create Kibiri village if it doesn't exist
 INSERT INTO villages (name, district, subcounty, parish)
-VALUES ('Kibiri', 'Kyotera', 'Kibiri', 'Kibiri')
-ON CONFLICT (name, district) DO NOTHING;
+SELECT 'Kibiri', 'Kyotera', 'Kibiri', 'Kibiri'
+WHERE NOT EXISTS (
+  SELECT 1 FROM villages WHERE name = 'Kibiri' AND district = 'Kyotera'
+);
 
 -- Assign your user to Kibiri village
 UPDATE profiles 

@@ -7,8 +7,10 @@
 
 -- First, check if village exists, if not create one
 INSERT INTO villages (name, district, subcounty, parish)
-VALUES ('Kibiri', 'Kyotera', 'Kibiri', 'Kibiri')
-ON CONFLICT (name, district) DO NOTHING;
+SELECT 'Kibiri', 'Kyotera', 'Kibiri', 'Kibiri'
+WHERE NOT EXISTS (
+  SELECT 1 FROM villages WHERE name = 'Kibiri' AND district = 'Kyotera'
+);
 
 -- Now assign your user to this village
 -- Replace 'YOUR_USER_ID' with your actual user ID from Supabase Auth
