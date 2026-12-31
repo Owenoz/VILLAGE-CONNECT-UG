@@ -6,8 +6,8 @@
 -- ============================================
 
 -- First, check if village exists, if not create one
-INSERT INTO villages (name, district, region, description)
-VALUES ('Kibiri', 'Kyotera', 'Central Region', 'Village Connect Uganda community')
+INSERT INTO villages (name, district, subcounty, parish)
+VALUES ('Kibiri', 'Kyotera', 'Kibiri', 'Kibiri')
 ON CONFLICT (name, district) DO NOTHING;
 
 -- Now assign your user to this village

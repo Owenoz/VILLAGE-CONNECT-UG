@@ -16,8 +16,8 @@ Your user profile is not assigned to a village. The app requires users to be par
 
 ```sql
 -- Create Kibiri village if it doesn't exist
-INSERT INTO villages (name, district, region, description)
-VALUES ('Kibiri', 'Kyotera', 'Central Region', 'Village Connect Uganda community')
+INSERT INTO villages (name, district, subcounty, parish)
+VALUES ('Kibiri', 'Kyotera', 'Kibiri', 'Kibiri')
 ON CONFLICT (name, district) DO NOTHING;
 
 -- Assign your user to Kibiri village
