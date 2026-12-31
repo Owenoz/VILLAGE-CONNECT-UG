@@ -547,6 +547,7 @@ function App() {
                     />
                   </div>
                   {postError && <p role="alert" className="composer-error">{postError}</p>}
+                  {!profile?.village_id && <p role="alert" className="composer-error">You must be assigned to a village to post. Please contact support.</p>}
                   <div className="composer-footer">
                     <span><Image size={17} /> Photo uploads now enabled</span>
                     <div>
