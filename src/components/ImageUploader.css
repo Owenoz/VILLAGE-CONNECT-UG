@@ -118,3 +118,25 @@
   font-size: 11px;
   line-height: 1.5;
 }
+
+/* Compact mode for profile pictures */
+.image-uploader-compact .upload-area {
+  min-height: auto;
+  padding: 0.75rem 1rem;
+  border: 1px solid #d0dcd1;
+}
+
+.image-uploader-compact .upload-content {
+  flex-direction: row;
+  gap: 0.5rem;
+  padding: 0;
+}
+
+.image-uploader-compact .upload-content span {
+  font-size: 0.85rem;
+}
+
+.image-uploader-compact .image-preview {
+  min-height: auto;
+  max-height: 120px;
+}

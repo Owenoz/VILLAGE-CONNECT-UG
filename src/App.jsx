@@ -13,6 +13,7 @@ import Transport from './pages/Transport'
 import VillageOffice from './pages/VillageOffice'
 import Discover from './pages/Discover'
 import Messages from './pages/Messages'
+import Profile from './pages/Profile'
 import Auth from './pages/Auth'
 import { supabase, uploadImage } from './lib/supabase'
 import ImageUploader from './components/ImageUploader'
@@ -277,9 +278,32 @@ function App() {
     const content = postText.trim()
     if ((!content && !postImage) || isPublishing) return
 
-    if (!session?.user?.id || !profile?.village_id) {
-      setPostError('Your account must be linked to a village before you can publish.')
+    if (!session?.user?.id) {
+      setPostError('You must be signed in to publish.')
       return
+    }
+
+    // If no village_id, try to get Kibiri village automatically
+    let villageId = profile?.village_id
+    if (!villageId) {
+      const { data: kibiriVillage } = await supabase
+        .from('villages')
+        .select('id')
+        .eq('name', 'Kibiri')
+        .eq('district', 'Kyotera')
+        .single()
+      
+      if (kibiriVillage) {
+        villageId = kibiriVillage.id
+        // Update profile with village
+        await supabase
+          .from('profiles')
+          .update({ village_id: villageId })
+          .eq('id', session.user.id)
+      } else {
+        setPostError('Could not find Kibiri village. Please contact support.')
+        return
+      }
     }
 
     setIsPublishing(true)
@@ -289,7 +313,7 @@ function App() {
       .from('posts')
       .insert({
         user_id: session.user.id,
-        village_id: profile.village_id,
+        village_id: villageId,
         content,
         image_url: postImage,
         image_path: postImagePath,
@@ -392,7 +416,9 @@ function App() {
         </div>
 
         <div className="sidebar-profile">
-          <div className="profile-avatar">{initials}</div>
+          <div className="profile-avatar" onClick={() => setActiveNav('Profile')} style={{ cursor: 'pointer' }} title="View profile">
+            {initials}
+          </div>
           <div className="profile-info">
             <strong>{displayName}</strong>
             <span>{profile?.username ? `@${profile.username}` : 'Community member'}</span>
@@ -470,6 +496,8 @@ function App() {
           <VillageOffice />
         ) : activeNav === 'Transport' ? (
           <Transport />
+        ) : activeNav === 'Profile' ? (
+          <Profile />
         ) : (
         <div className="content-layout">
           <section className="feed-column">
@@ -547,12 +575,11 @@ function App() {
                     />
                   </div>
                   {postError && <p role="alert" className="composer-error">{postError}</p>}
-                  {!profile?.village_id && <p role="alert" className="composer-error">You must be assigned to a village to post. Please contact support.</p>}
                   <div className="composer-footer">
                     <span><Image size={17} /> Photo uploads now enabled</span>
                     <div>
                       <button className="cancel-button" onClick={() => { setShowComposer(false); handlePostImageRemove() }}>Cancel</button>
-                      <button className="primary-button" disabled={(!postText.trim() && !postImage) || isPublishing || uploadingPostImage || !profile?.village_id} onClick={publishPost}>
+                      <button className="primary-button" disabled={(!postText.trim() && !postImage) || isPublishing || uploadingPostImage} onClick={publishPost}>
                         <Send size={15} /> {isPublishing ? 'Publishing...' : uploadingPostImage ? 'Uploading...' : 'Publish post'}
                       </button>
                     </div>

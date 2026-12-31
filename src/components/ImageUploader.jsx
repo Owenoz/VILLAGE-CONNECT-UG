@@ -2,7 +2,7 @@ import { useState, useRef } from 'react'
 import { Upload, X, Image as ImageIcon, Loader } from 'lucide-react'
 import './ImageUploader.css'
 
-export default function ImageUploader({ onUpload, onRemove, currentImage, maxSize = 5 }) {
+export default function ImageUploader({ onUpload, onRemove, currentImage, maxSize = 5, compact = false }) {
   const [preview, setPreview] = useState(currentImage || null)
   const [uploading, setUploading] = useState(false)
   const [error, setError] = useState('')
@@ -57,7 +57,7 @@ export default function ImageUploader({ onUpload, onRemove, currentImage, maxSiz
   }
 
   return (
-    <div className="image-uploader">
+    <div className={`image-uploader ${compact ? 'image-uploader-compact' : ''}`}>
       {preview ? (
         <div className="image-preview">
           <img src={preview} alt="Preview" />
@@ -67,15 +67,17 @@ export default function ImageUploader({ onUpload, onRemove, currentImage, maxSiz
               <span>Uploading...</span>
             </div>
           )}
-          <button
-            type="button"
-            className="remove-image"
-            onClick={handleRemove}
-            disabled={uploading}
-            aria-label="Remove image"
-          >
-            <X size={18} />
-          </button>
+          {!compact && (
+            <button
+              type="button"
+              className="remove-image"
+              onClick={handleRemove}
+              disabled={uploading}
+              aria-label="Remove image"
+            >
+              <X size={18} />
+            </button>
+          )}
         </div>
       ) : (
         <label className="upload-area">
@@ -88,9 +90,18 @@ export default function ImageUploader({ onUpload, onRemove, currentImage, maxSiz
             hidden
           />
           <div className="upload-content">
-            <Upload size={28} />
-            <span>Click to upload image</span>
-            <small>PNG, JPG, GIF up to {maxSize}MB</small>
+            {compact ? (
+              <>
+                <Upload size={20} />
+                <span>Upload photo</span>
+              </>
+            ) : (
+              <>
+                <Upload size={28} />
+                <span>Click to upload image</span>
+                <small>PNG, JPG, GIF up to {maxSize}MB</small>
+              </>
+            )}
           </div>
         </label>
       )}
